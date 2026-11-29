@@ -17,6 +17,7 @@ TypeScript packages for [kosa8](https://kosa8.com), Zero Trust cybersecurity inf
 | --- | --- |
 | [`@kosa8/sdk`](packages/sdk) | typed client for kosa8 Cloud (`Kosa8Cloud`, `https://api.kosa8.com`, an API key) and for the local daemon's native API over its unix socket (`Kosa8Client`): sandboxes, run and exec, files, checkpoint and rewind, fork, explore, snapshots |
 | [`@kosa8/ai-sdk-sandbox`](packages/ai-sdk-sandbox) | kosa8 sandbox for the Vercel AI SDK 7 (`experimental_sandbox`, `HarnessAgent`), on kosa8 Cloud or the local daemon |
+| [`@kosa8/mastra`](packages/mastra) | kosa8 sandbox provider for Mastra workspaces (`WorkspaceSandbox`, MastraEditor `SandboxProvider`), on kosa8 Cloud |
 
 ## Start on kosa8 Cloud
 
