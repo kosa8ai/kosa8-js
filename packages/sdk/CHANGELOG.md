@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.11.1 - 2026-12-01
 
 - Background commands: `job.status()` and `job.read()` keep the `id`, `pid`, `output_path` and `exit_path` the start answered when a later read answers them as null (the status read carries no pid); before, `status()` replaced `job.info` whole.
 - README: secret names are lower case (`openai`, `npm-token`); kosa8 Cloud refuses `OPENAI` with 400 `invalid_secret`.
