@@ -71,6 +71,34 @@ export type {
   CloudBotCreateOptions,
   CloudBotUpdateOptions,
 } from './cloud-bots.js';
+export {
+  CloudPqc, PQC_EXPERT_HELP_URL, PQC_FINAL_STATES, PQC_MAX_ENDPOINTS, PQC_MAX_REPOS,
+  PQ_CHECKOUT_BASE, PQ_ENTERPRISE_URL, pqServices, pqCheckoutUrl,
+} from './cloud-pqc.js';
+export type {
+  PqcCatalog,
+  PqcCatalogCheck,
+  PqcCatalogAgent,
+  PqcCheckStatus,
+  PqcCheckResult,
+  PqcJobState,
+  PqcJob,
+  PqcJobItem,
+  PqcProgram,
+  PqcProgramAnswer,
+  PqcPosture,
+  PqcAttestation,
+  PqcSignature,
+  PqcSignedReport,
+  PqcSignedDocument,
+  PqcGate,
+  PqcKey,
+  PqcVerification,
+  PqcScanOptions,
+  PqcWaitOptions,
+  PqService,
+  PqCheckoutOptions,
+} from './cloud-pqc.js';
 export type { RetryPolicyOptions, RetryCallOptions } from './retry.js';
 export type * from './types.js';
 export {

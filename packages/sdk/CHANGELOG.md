@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.12.0 - 2026-12-08
+
+- Post-quantum cryptography: `cloud.pqc` for the `/v1/pqc` API.
+  - `scan(repo, { ref, endpoints, checks, agents, agent, validate, gate: { minScore, failOnFail, require } })` starts a job; `scan([repos])` starts a whole-platform program (one job per repository). `job(id)`, `jobs()`, `cancel(id)`, `report(id)` (Markdown), `program(id)` and `wait(id, { timeoutMs, intervalMs, signal })`, which polls a job (or a `pqp_` program) until it ends and throws `Kosa8TimeoutError` past `timeoutMs`.
+  - `catalog()` (checks and `pq-*` agents) and `posture()` (each sandbox's post-quantum status, agent keys, latest attestation).
+  - `attest({ share })`, `attestations()`, `attestation(id)`, `attestationReport(id)`, `share(id)` and `unshare(id)`.
+  - `key()` (kosa8's Ed25519 and ML-DSA-65 public keys) and `verify(document)`, which takes `{ content, signature }`, a finished job, a program answer or an attestation.
+  - Arguments are checked before anything is sent (at most 10 endpoints and 50 repositories, `ref` for one repository only, gate fields and `minScore` 0-100).
+  - Types: `PqcJob`, `PqcProgram`, `PqcProgramAnswer`, `PqcAttestation`, `PqcPosture`, `PqcVerification`, `PqcSignedReport`, `PqcScanOptions`, ...; constants `PQC_EXPERT_HELP_URL`, `PQC_FINAL_STATES`.
+  - Reports and attestations are self-assessments, not certifications. Expert help: https://kosa8.com/post-quantum-migration
+  - `services()` lists kosa8's post-quantum services (`item`, `name`, `kind`: `one_time`, `monthly` or `contact`) and `checkoutUrl(item, { code, email })` answers the page that pays for one (`https://app.kosa8.com/pay/service/<item>`, `code` and `email` URL-encoded; `enterprise` answers `https://cal.com/kosa8/30min`; an unknown item throws `Kosa8Error`). Neither calls the network; also exported as `pqServices()` and `pqCheckoutUrl()`. Prices are at https://kosa8.com/pricing/#pq-services.
+
 ## 0.11.1 - 2026-12-01
 
 - Background commands: `job.status()` and `job.read()` keep the `id`, `pid`, `output_path` and `exit_path` the start answered when a later read answers them as null (the status read carries no pid); before, `status()` replaced `job.info` whole.
