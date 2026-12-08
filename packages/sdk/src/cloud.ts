@@ -46,6 +46,7 @@ import { CloudApiKeys, CloudAudit, CloudBenchmarks, CloudRl, CloudWebhooks } fro
 import { CloudAi, CloudBrowsers } from './cloud-browser.js';
 import { CloudRuns, runOnce } from './cloud-run.js';
 import { CloudApprovals, CloudBots } from './cloud-bots.js';
+import { CloudPqc } from './cloud-pqc.js';
 import { CloudGitHub, pullRequestBody, pushBody, repoBody, sandboxRepo } from './cloud-github.js';
 import type {
   CloudPullRequest, CloudPullRequestOptions, CloudPushOptions, CloudPushResult, CloudRepoSpec, CloudSandboxRepo,
@@ -83,7 +84,7 @@ ensureDisposeSymbols();
 export const DEFAULT_CLOUD_URL = 'https://api.kosa8.com';
 
 /** This package's version (kept equal to package.json's by a test). */
-export const SDK_VERSION = '0.11.1';
+export const SDK_VERSION = '0.12.0';
 /** The User-Agent the cloud client sends outside a browser. */
 export const USER_AGENT = `kosa8-js/${SDK_VERSION}`;
 export const CLOUD_KEY_PREFIX = 'k8c_live_';
@@ -1053,6 +1054,8 @@ export class Kosa8Cloud {
   readonly bots: CloudBots;
   /** Autopilot approvals: T3 steps waiting for a person (deciding needs a person's key). */
   readonly approvals: CloudApprovals;
+  /** Post-quantum jobs, posture, attestations and report checks (self-assessments, not certifications). */
+  readonly pqc: CloudPqc;
   /** The retry policy every request uses unless it says otherwise. */
   readonly retry: RetryPolicy;
   /** @internal The run an `rl.Run` set while it is open: its sandboxes default to these. */
@@ -1109,6 +1112,7 @@ export class Kosa8Cloud {
     this.github = new CloudGitHub(this);
     this.bots = new CloudBots(this);
     this.approvals = new CloudApprovals(this);
+    this.pqc = new CloudPqc(this);
     this.retry = toPolicy(options.retry);
   }
 

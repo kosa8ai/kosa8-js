@@ -65,8 +65,8 @@ describe('kosa8 Cloud defaults', () => {
     expect(c.baseUrl).toBe('https://api.kosa8.com');
   });
 
-  it('is version 0.11.1', () => {
-    expect(pkg.version).toBe('0.11.1');
+  it('is version 0.12.0', () => {
+    expect(pkg.version).toBe('0.12.0');
   });
 });
 

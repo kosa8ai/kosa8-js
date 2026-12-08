@@ -325,6 +325,29 @@ const waiting = await cloud.approvals.list();                                   
 
 An agent never approves its own action: `cloud.approvals.approve/reject`, `cloud.bots.enable` and `resumeAll` need a person's key and throw `Kosa8HumanApprovalRequiredError` (403 `human_required`) otherwise. A person approves in the web app, desktop, CLI or Slack.
 
+### Post-quantum cryptography
+
+`cloud.pqc` validates a repository (or a whole platform of them) against post-quantum migration and can start `pq-*` AI agents that open draft pull requests. A job runs kosa8's scanner and live TLS handshakes in a fresh sandbox and signs its report with Ed25519 and ML-DSA-65.
+
+```ts
+const job = await cloud.pqc.scan('acme/api', {
+  ref: 'main', endpoints: ['api.acme.com'], agents: ['pq-inventory'], gate: { minScore: 70 },
+});
+const done = await cloud.pqc.wait(job.id, { timeoutMs: 30 * 60_000 }); // until done, failed or cancelled
+console.log(done.score, done.counts, done.fix);                         // checks that need fixing
+console.log(await cloud.pqc.report(job.id));                            // the signed report as Markdown
+console.log((await cloud.pqc.verify(done)).valid);                      // both signatures, against kosa8's keys
+
+const program = await cloud.pqc.scan(['acme/api', 'acme/web']);          // a whole platform: one job each
+await cloud.pqc.catalog();                                               // the checks and pq-* agents
+await cloud.pqc.posture();                                               // each sandbox's post-quantum status
+const att = await cloud.pqc.attest();                                    // attest the org (valid 30 days)
+await cloud.pqc.share(att.id);                                           // a public link (admin); unshare() takes it down
+await cloud.pqc.key();                                                   // public keys, to check a report offline
+```
+
+Also `jobs()`, `job(id)`, `cancel(id)`, `program(id)`, `attestations()`, `attestation(id)` and `attestationReport(id)`. Reports and attestations are self-assessments of what kosa8 observed, not certifications. For expert help with a migration: https://kosa8.com/post-quantum-migration
+
 ### Pipelines
 
 ```ts
