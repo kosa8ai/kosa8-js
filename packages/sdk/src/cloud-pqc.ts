@@ -37,6 +37,58 @@ export const PQC_MAX_ENDPOINTS = 10;
 /** The most repositories one program (a whole platform) takes. */
 export const PQC_MAX_REPOS = 50;
 
+/** Where a post-quantum service is paid for: `<base><item>`. */
+export const PQ_CHECKOUT_BASE = 'https://app.kosa8.com/pay/service/';
+/** Where the Enterprise service starts: a call with kosa8's people. */
+export const PQ_ENTERPRISE_URL = 'https://cal.com/kosa8/30min';
+
+/** One of kosa8's post-quantum services (prices: https://kosa8.com/pricing/#pq-services). */
+export interface PqService {
+  item: string;
+  name: string;
+  kind: 'one_time' | 'monthly' | 'contact';
+}
+
+const PQ_SERVICES: readonly PqService[] = [
+  { item: 'pq_review', name: 'Readiness Review (up to 10 repositories)', kind: 'one_time' },
+  { item: 'pq_review_large', name: 'Readiness Review (up to 50 repositories)', kind: 'one_time' },
+  { item: 'pq_essentials', name: 'Essentials retainer', kind: 'monthly' },
+  { item: 'pq_growth', name: 'Growth retainer (3-month minimum)', kind: 'monthly' },
+  { item: 'pq_fix_pack', name: '5 extra fix pull requests', kind: 'one_time' },
+  { item: 'enterprise', name: 'Enterprise', kind: 'contact' },
+];
+
+/** kosa8's post-quantum services, a fresh array each call. No prices here; they are at https://kosa8.com/pricing/#pq-services. */
+export function pqServices(): PqService[] {
+  return PQ_SERVICES.map((x) => ({ ...x }));
+}
+
+/** Optional query parameters of `checkoutUrl()`. */
+export interface PqCheckoutOptions {
+  /** A discount or referral code. */
+  code?: string;
+  /** The buyer's email, filled in on the page. */
+  email?: string;
+}
+
+/**
+ * The page that pays for one post-quantum service (no network call):
+ * `https://app.kosa8.com/pay/service/<item>`, with `code` and `email` as
+ * URL-encoded query parameters when given. `enterprise` answers the booking
+ * page, `https://cal.com/kosa8/30min`. An item not in `pqServices()` throws
+ * `Kosa8Error`.
+ */
+export function pqCheckoutUrl(item: string, opts: PqCheckoutOptions = {}): string {
+  if (!PQ_SERVICES.some((x) => x.item === item)) {
+    throw new Kosa8Error(`unknown post-quantum service ${JSON.stringify(item)}; it is one of ${PQ_SERVICES.map((x) => x.item).join(', ')}`);
+  }
+  if (item === 'enterprise') return PQ_ENTERPRISE_URL;
+  const q: string[] = [];
+  if (opts.code) q.push(`code=${enc(opts.code)}`);
+  if (opts.email) q.push(`email=${enc(opts.email)}`);
+  return PQ_CHECKOUT_BASE + item + (q.length ? `?${q.join('&')}` : '');
+}
+
 export type PqcCheckStatus = 'pass' | 'warn' | 'fail' | 'na';
 export type PqcJobState = 'queued' | 'running' | 'done' | 'failed' | 'skipped' | 'cancelled' | (string & {});
 
@@ -461,5 +513,15 @@ export class CloudPqc {
    */
   async verify(document: PqcSignedDocument): Promise<PqcVerification> {
     return this.cloud.request<PqcVerification>('POST', '/v1/pqc/verify', signedOf(document));
+  }
+
+  /** kosa8's post-quantum services (no network). Prices: https://kosa8.com/pricing/#pq-services */
+  services(): PqService[] {
+    return pqServices();
+  }
+
+  /** The page that pays for one service (no network); see `pqCheckoutUrl()`. */
+  checkoutUrl(item: string, opts: PqCheckoutOptions = {}): string {
+    return pqCheckoutUrl(item, opts);
   }
 }

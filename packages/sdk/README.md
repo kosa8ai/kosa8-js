@@ -348,6 +348,8 @@ await cloud.pqc.key();                                                   // publ
 
 Also `jobs()`, `job(id)`, `cancel(id)`, `program(id)`, `attestations()`, `attestation(id)` and `attestationReport(id)`. Reports and attestations are self-assessments of what kosa8 observed, not certifications. For expert help with a migration: https://kosa8.com/post-quantum-migration
 
+Post-quantum services: `cloud.pqc.services()` lists them (`item`, `name`, `kind`) and `cloud.pqc.checkoutUrl('pq_review', { code, email })` gives the page that pays for one, with no network call (`enterprise` gives a booking link). Prices are at https://kosa8.com/pricing/#pq-services.
+
 ### Pipelines
 
 ```ts

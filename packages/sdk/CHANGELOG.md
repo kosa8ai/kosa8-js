@@ -10,6 +10,7 @@
   - Arguments are checked before anything is sent (at most 10 endpoints and 50 repositories, `ref` for one repository only, gate fields and `minScore` 0-100).
   - Types: `PqcJob`, `PqcProgram`, `PqcProgramAnswer`, `PqcAttestation`, `PqcPosture`, `PqcVerification`, `PqcSignedReport`, `PqcScanOptions`, ...; constants `PQC_EXPERT_HELP_URL`, `PQC_FINAL_STATES`.
   - Reports and attestations are self-assessments, not certifications. Expert help: https://kosa8.com/post-quantum-migration
+  - `services()` lists kosa8's post-quantum services (`item`, `name`, `kind`: `one_time`, `monthly` or `contact`) and `checkoutUrl(item, { code, email })` answers the page that pays for one (`https://app.kosa8.com/pay/service/<item>`, `code` and `email` URL-encoded; `enterprise` answers `https://cal.com/kosa8/30min`; an unknown item throws `Kosa8Error`). Neither calls the network; also exported as `pqServices()` and `pqCheckoutUrl()`. Prices are at https://kosa8.com/pricing/#pq-services.
 
 ## 0.11.1 - 2026-12-01
 

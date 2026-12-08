@@ -6,6 +6,8 @@ import {
   Kosa8TimeoutError,
   PQC_EXPERT_HELP_URL,
   PQC_FINAL_STATES,
+  pqCheckoutUrl,
+  pqServices,
 } from '../src/index.js';
 import type { PqcJob } from '../src/index.js';
 import { mockCloud, route } from './helpers.js';
@@ -174,5 +176,22 @@ describe('cloud.pqc', () => {
       expect(Object.keys(seen.at(-1)!.body as object).sort()).toEqual(['content', 'signature']);
     }
     expect((await cloud.pqc.verify({ content: CONTENT, signature: { ...SIG, alg: 'x' } })).valid).toBe(false);
+  });
+
+  it('services and checkoutUrl answer without the network', () => {
+    const { cloud, seen } = mockCloud(answer);
+    const svc = cloud.pqc.services();
+    expect(svc.map((x) => x.item)).toEqual(['pq_review', 'pq_review_large', 'pq_essentials', 'pq_growth', 'pq_fix_pack', 'enterprise']);
+    expect(svc[0]).toEqual({ item: 'pq_review', name: 'Readiness Review (up to 10 repositories)', kind: 'one_time' });
+    expect(new Set(svc.map((x) => x.kind))).toEqual(new Set(['one_time', 'monthly', 'contact']));
+    svc[0]!.item = 'changed';
+    expect(pqServices()[0]!.item).toBe('pq_review');
+    expect(cloud.pqc.checkoutUrl('pq_review')).toBe('https://app.kosa8.com/pay/service/pq_review');
+    expect(cloud.pqc.checkoutUrl('pq_growth', { code: 'SPRING 25', email: 'a+b@acme.com' }))
+      .toBe('https://app.kosa8.com/pay/service/pq_growth?code=SPRING%2025&email=a%2Bb%40acme.com');
+    expect(pqCheckoutUrl('pq_fix_pack', { email: 'x@y.io' })).toBe('https://app.kosa8.com/pay/service/pq_fix_pack?email=x%40y.io');
+    expect(cloud.pqc.checkoutUrl('enterprise', { code: 'X' })).toBe('https://cal.com/kosa8/30min');
+    for (const bad of ['nope', '', 'PQ_REVIEW']) expect(() => cloud.pqc.checkoutUrl(bad)).toThrow(Kosa8Error);
+    expect(seen.length).toBe(0);
   });
 });
