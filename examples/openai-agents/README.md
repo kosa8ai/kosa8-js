@@ -52,4 +52,4 @@ What a stand-in run prints:
 
 ## Cost
 
-New kosa8 accounts start on Starter: free, no card; paid plans start at $29 a month (https://kosa8.com/pricing/). Sandbox time comes out of your plan's Cloud sandbox-hours (one hour of a standard 2 vCPU / 4 GB sandbox is one sandbox-hour; Solo includes 100 a month; above a plan, usage is billed per second). One run uses one sandbox for well under a minute. Model tokens are billed by OpenAI.
+kosa8 Cloud needs a paid plan: pick one at https://kosa8.com/pricing/. Sandbox time comes out of your plan's Cloud sandbox-hours (one hour of a standard 2 vCPU / 4 GB sandbox is one sandbox-hour; Solo includes 100 a month; above a plan, usage is billed per second). One run uses one sandbox for well under a minute. Model tokens are billed by OpenAI.
