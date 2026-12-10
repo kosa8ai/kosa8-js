@@ -17,7 +17,7 @@ It implements the AI SDK 7 sandbox interfaces (`Experimental_SandboxSession`, `H
 ## Requirements
 
 - Node.js 22 or later (as required by `@ai-sdk/harness`).
-- **kosa8 Cloud**: an API key (`k8c_live_…`) from the kosa8 Cloud dashboard, in `KOSA8_API_KEY` or passed as `apiKey`. New accounts start on Starter: free, no card, with $10 of one-time kosa8 Cloud usage; paid plans start at $29 a month.
+- **kosa8 Cloud**: an API key (`k8c_live_…`) from the kosa8 Cloud dashboard, in `KOSA8_API_KEY` or passed as `apiKey`. New accounts start on Starter: free, no card; paid plans start at $29 a month.
 - **Local**: kosa8 installed, with its daemon running (`kosa8 daemon start`), on macOS on Apple silicon or x86-64 Linux. No account is needed.
 
   ```sh
