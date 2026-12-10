@@ -20,7 +20,7 @@ No runtime dependencies. ESM and CommonJS builds with `.d.ts` types. Node 18 or 
 
 ## kosa8 Cloud quickstart
 
-Sign up free at [app.kosa8.com](https://app.kosa8.com) (the Starter plan, no card) and make an API key, then:
+Sign up at [app.kosa8.com](https://app.kosa8.com), pick a paid plan ([kosa8.com/pricing](https://kosa8.com/pricing/)) and make an API key, then:
 
 ```sh
 npm install @kosa8/sdk

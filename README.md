@@ -20,7 +20,7 @@ TypeScript packages for [kosa8](https://kosa8.com), Zero Trust cybersecurity inf
 
 ## Start on kosa8 Cloud
 
-1. Sign up free at [app.kosa8.com](https://app.kosa8.com): the Starter plan, no card. Make an API key there.
+1. Sign up at [app.kosa8.com](https://app.kosa8.com) and pick a paid plan ([kosa8.com/pricing](https://kosa8.com/pricing/)). Make an API key there.
 2. Install and run:
 
 ```sh
