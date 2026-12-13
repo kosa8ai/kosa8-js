@@ -1223,6 +1223,26 @@ export class Kosa8Cloud {
     return this.request('GET', '/v1/usage/insights');
   }
 
+  /**
+   * What an upgrade costs and adds, and the link where the person presses
+   * Upgrade (GET /v1/billing/upgrade). With no plan, the next one up. Never
+   * charges and never changes the plan: give `agent_message` to the person.
+   */
+  upgrade(opts: { plan?: 'solo' | 'pro' | 'team' | 'scale'; seats?: number; yearly?: boolean } = {}): Promise<Json> {
+    const q = new URLSearchParams();
+    if (opts.plan !== undefined) {
+      if (!['solo', 'pro', 'team', 'scale'].includes(opts.plan)) return Promise.reject(new TypeError('plan is solo, pro, team or scale'));
+      q.set('plan', opts.plan);
+    }
+    if (opts.seats !== undefined) {
+      if (!Number.isInteger(opts.seats) || opts.seats < 1 || opts.seats > 1000) return Promise.reject(new TypeError('seats is a whole number from 1 to 1000'));
+      q.set('seats', String(opts.seats));
+    }
+    if (opts.yearly !== undefined) q.set('yearly', opts.yearly ? '1' : '0');
+    const s = q.toString();
+    return this.request('GET', '/v1/billing/upgrade' + (s ? '?' + s : ''));
+  }
+
   /** The rate card: prices per vCPU, GiB, storage, browsers and so on. Needs no plan. */
   pricing(): Promise<Json> {
     return this.request('GET', '/v1/pricing');

@@ -144,6 +144,7 @@ function orgApi(s: Seen): Answer {
     case 'GET /v1/limits': return [200, { active: 2, max_running: 10, reached: false }];
     case 'POST /v1/limits/request': return [200, { ok: true, echo: s.body }];
     case 'GET /v1/usage/insights': return [200, { days: [] }];
+    case 'GET /v1/billing/upgrade': return [200, { target: q.get('plan') ?? 'team', seats: q.get('seats'), yearly: q.get('yearly') }];
     case 'GET /v1/lineage': return [200, { nodes: [], roots: [], forked: 0 }];
     case 'GET /v1/checkpoints': return [200, { sandboxes: [], truncated: false }];
     case 'GET /v1/images': return [200, { images: [{ template: 'base' }] }];
@@ -220,6 +221,9 @@ describe('org endpoints', () => {
     await cloud.requestLimit(50, 'eval run');
     expect(seen.at(-1)!.body).toEqual({ max_running: 50, reason: 'eval run' });
     expect(await cloud.usageInsights()).toEqual({ days: [] });
+    expect((await cloud.upgrade()).target).toBe('team');
+    expect(await cloud.upgrade({ plan: 'scale', seats: 3, yearly: true })).toEqual({ target: 'scale', seats: '3', yearly: '1' });
+    await expect(cloud.upgrade({ plan: 'gold' as 'team' })).rejects.toThrow(/solo, pro/);
     expect((await cloud.lineage()).forked).toBe(0);
     expect((await cloud.checkpoints()).sandboxes).toEqual([]);
     expect((await cloud.images()).images).toHaveLength(1);
