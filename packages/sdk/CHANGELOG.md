@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.12.0 - 2026-12-13
+
+- `cloud.upgrade({ plan?, seats?, yearly? })`: what an upgrade costs and adds, `upgrade_url` and `agent_message`, from `GET /v1/billing/upgrade`. With no plan, the next one up. It never charges or changes the plan: the person opens the link and presses Upgrade on Billing.
+- Docs: kosa8 Cloud needs a paid plan (no free Starter, no card-free sign-up).
+
 ## 0.11.1 - 2026-12-01
 
 - Background commands: `job.status()` and `job.read()` keep the `id`, `pid`, `output_path` and `exit_path` the start answered when a later read answers them as null (the status read carries no pid); before, `status()` replaced `job.info` whole.
