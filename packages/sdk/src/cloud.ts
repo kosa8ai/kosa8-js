@@ -86,6 +86,24 @@ export const DEFAULT_CLOUD_URL = 'https://api.kosa8.com';
 export const SDK_VERSION = '0.12.0';
 /** The User-Agent the cloud client sends outside a browser. */
 export const USER_AGENT = `kosa8-js/${SDK_VERSION}`;
+
+const integrations: string[] = [];
+/**
+ * Name the package that wraps this SDK in the User-Agent, as `name/version`
+ * (`@kosa8/ai-sdk-sandbox/0.3.0` is written `ai-sdk-sandbox-kosa8/0.3.0`), so
+ * kosa8 can tell which integration a new account came through.
+ * `KOSA8_INTEGRATION` in the environment does the same.
+ */
+export function setIntegration(token: string): void {
+  const t = String(token).trim();
+  if (t && t.length <= 60 && !/\s/.test(t) && !integrations.includes(t)) integrations.push(t);
+}
+function userAgent(): string {
+  const extra = [...integrations];
+  const env = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env?.KOSA8_INTEGRATION?.trim();
+  if (env && !/\s/.test(env) && !extra.includes(env)) extra.push(env.slice(0, 60));
+  return extra.length ? `${extra.join(' ')} ${USER_AGENT}` : USER_AGENT;
+}
 export const CLOUD_KEY_PREFIX = 'k8c_live_';
 /** A capability token from `cloud.tokens.create()` works as an API key too. */
 export const CLOUD_TOKEN_PREFIX = 'k8c_tok_';
@@ -1411,7 +1429,7 @@ export class Kosa8Cloud {
     else if (signal) signal.addEventListener('abort', () => ctl.abort(signal.reason), { once: true });
     const headers: Record<string, string> = { Authorization: `Bearer ${this.apiKey}`, Accept: accept, ...extra };
     // Outside a browser (where it is a forbidden header) say which SDK this is.
-    if (typeof (globalThis as { window?: unknown }).window === 'undefined') headers['User-Agent'] = USER_AGENT;
+    if (typeof (globalThis as { window?: unknown }).window === 'undefined') headers['User-Agent'] = userAgent();
     let body: BodyInit | undefined;
     if (raw.bytes !== undefined) {
       headers['Content-Type'] = 'application/octet-stream';

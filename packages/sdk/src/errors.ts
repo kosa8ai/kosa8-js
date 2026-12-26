@@ -227,6 +227,21 @@ export class Kosa8ApiError extends Kosa8Error {
     return bodyString(this.body, 'agent_message');
   }
 
+  /** 402: the link the person who pays opens (a plan or credit checkout). */
+  get payUrl(): string | null {
+    return bodyString(this.body, 'pay_url');
+  }
+
+  /** 402: the one CLI command that pays and waits, e.g. `kosa8 upgrade solo --wait`. */
+  get payCommand(): string | null {
+    return bodyString(this.body, 'pay_command');
+  }
+
+  /** 402: where to poll until it is paid (`paid_when` in the body says what to look for). */
+  get statusUrl(): string | null {
+    return bodyString(this.body, 'status_url');
+  }
+
   /** 429 quota_exceeded: where to ask for a higher limit (POST /v1/limits/request). */
   get requestUrl(): string | null {
     return bodyString(this.body, 'request_url');
