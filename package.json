@@ -1,14 +1,15 @@
 {
   "name": "kosa8-js",
   "private": true,
-  "description": "TypeScript packages for kosa8, Zero Trust cybersecurity infrastructure for AI agents: @kosa8/sdk and @kosa8/ai-sdk-sandbox",
+  "description": "TypeScript packages for kosa8, Zero Trust cybersecurity infrastructure for AI agents: @kosa8/sdk, @kosa8/ai-sdk-sandbox and @kosa8/mastra",
   "license": "MIT",
   "workspaces": [
     "packages/sdk",
-    "packages/ai-sdk-sandbox"
+    "packages/ai-sdk-sandbox",
+    "packages/mastra"
   ],
   "scripts": {
-    "build": "npm run build -w @kosa8/sdk && npm run build -w @kosa8/ai-sdk-sandbox",
+    "build": "npm run build -w @kosa8/sdk && npm run build -w @kosa8/ai-sdk-sandbox && npm run build -w @kosa8/mastra",
     "typecheck": "npm run typecheck --workspaces",
     "test": "npm test --workspaces",
     "test:integration": "vitest run --config integration/vitest.config.ts"

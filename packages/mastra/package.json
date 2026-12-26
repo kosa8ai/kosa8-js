@@ -1,0 +1,74 @@
+{
+  "name": "@kosa8/mastra",
+  "version": "0.1.0",
+  "description": "Zero Trust cybersecurity infrastructure for AI agents: the kosa8 sandbox provider for Mastra workspaces. Run a Mastra agent's commands in a kosa8 Cloud microVM that sleeps with its files kept.",
+  "license": "MIT",
+  "author": "kosa8",
+  "homepage": "https://kosa8.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kosa8ai/kosa8-js.git",
+    "directory": "packages/mastra"
+  },
+  "bugs": {
+    "url": "https://github.com/kosa8ai/kosa8-js/issues"
+  },
+  "keywords": [
+    "kosa8",
+    "mastra",
+    "workspace",
+    "sandbox",
+    "microvm",
+    "kosa8-cloud",
+    "cloud-sandbox",
+    "code-execution",
+    "ai-agents",
+    "egress"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@kosa8/sdk": "^0.11.0"
+  },
+  "peerDependencies": {
+    "@mastra/core": ">=1.80.0-0 <2.0.0-0"
+  },
+  "devDependencies": {
+    "@mastra/core": "1.86.0",
+    "ai": "^6.0.0",
+    "zod": "^4.1.8"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  }
+}
