@@ -49,6 +49,7 @@ export class Kosa8ProcessHandle extends ProcessHandle {
   #timedOut = false;
   #timer: ReturnType<typeof setTimeout> | undefined;
   #start = Date.now();
+  #endedAt: number | undefined;
   #done: Promise<void>;
   #error: unknown;
   #maxPollMs: number;
@@ -165,6 +166,7 @@ export class Kosa8ProcessHandle extends ProcessHandle {
     if (this.#exitCode !== undefined) return;
     clearTimeout(this.#timer);
     this.#exitCode = code;
+    this.#endedAt = Date.now();
   }
 
   override async wait(): Promise<CommandResult> {
@@ -180,7 +182,8 @@ export class Kosa8ProcessHandle extends ProcessHandle {
       exitCode,
       stdout: this.stdout,
       stderr,
-      executionTimeMs: Date.now() - this.#start,
+      // Measured to when it ended, so every wait() returns the same result.
+      executionTimeMs: (this.#endedAt ?? Date.now()) - this.#start,
       ...(this.#killed && { killed: true }),
       ...(this.#timedOut && { timedOut: true }),
     };
