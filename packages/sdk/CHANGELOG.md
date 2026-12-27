@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.0 - 2026-12-27
+
+- Refusals that need payment carry `payUrl`, `payCommand` (`kosa8 upgrade solo --wait`) and `statusUrl` on the error, so an agent can hand the person one link or one command and wait until it is paid.
+- Integrations can name themselves in the User-Agent (`name/version`), so kosa8 can tell which integration a new account came through.
+- README: links the sign-up page.
+
 ## 0.12.0 - 2026-12-13
 
 - `cloud.upgrade({ plan?, seats?, yearly? })`: what an upgrade costs and adds, `upgrade_url` and `agent_message`, from `GET /v1/billing/upgrade`. With no plan, the next one up. It never charges or changes the plan: the person opens the link and presses Upgrade on Billing.
