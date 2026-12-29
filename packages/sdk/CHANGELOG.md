@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.14.0 - 2026-12-28
+
+- Recommendations: `cloud.recommend()` says what to do next from your own use, `cloud.planStart('make a quiz')` turns words into the calls that do them, and `sbx.quickNext()` suggests the next step.
+- Quick jobs: `sbx.quickJobs()` lists what a sandbox can do in plain words, `sbx.quickPlan('find my biggest files')` turns words into a job, and `sbx.quickRun(plan)` does it and answers with a sentence. A command kosa8 AI wrote runs only with `confirmed: true`.
+
 ## 0.13.0 - 2026-12-27
 
 - Refusals that need payment carry `payUrl`, `payCommand` (`kosa8 upgrade solo --wait`) and `statusUrl` on the error, so an agent can hand the person one link or one command and wait until it is paid.

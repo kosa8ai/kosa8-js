@@ -19,6 +19,8 @@
  * `code` (for example `payment_required`, `quota_exceeded`).
  */
 
+import { quickRun } from './cloud-quick.js';
+import type { CloudHelper, CloudQuickJob, CloudQuickPlan, CloudQuickResult, CloudQuickRunOptions, CloudRecommendations, CloudStartPlan } from './cloud-quick.js';
 import {
   Kosa8ConnectionError,
   Kosa8Error,
@@ -83,7 +85,7 @@ ensureDisposeSymbols();
 export const DEFAULT_CLOUD_URL = 'https://api.kosa8.com';
 
 /** This package's version (kept equal to package.json's by a test). */
-export const SDK_VERSION = '0.13.0';
+export const SDK_VERSION = '0.14.0';
 /** The User-Agent the cloud client sends outside a browser. */
 export const USER_AGENT = `kosa8-js/${SDK_VERSION}`;
 
@@ -1308,6 +1310,21 @@ export class Kosa8Cloud {
   }
 
   /** Templates the org can create sandboxes from now. */
+  async recommend(): Promise<CloudRecommendations> {
+    return this.request<CloudRecommendations>('GET', '/v1/start');
+  }
+
+  /** Everything that works by itself (agent tasks, bots, schedules, evals, your own agents), those that need a person first; or one sandbox's. */
+  async helpers(sandboxId?: string): Promise<CloudHelper[]> {
+    const q = sandboxId ? `?sandbox_id=${encodeURIComponent(sandboxId)}` : '';
+    return (await this.request<{ helpers: CloudHelper[] }>('GET', `/v1/helpers${q}`)).helpers ?? [];
+  }
+
+  /** Plain words to the calls that do them. Ask for `needs` first. Starts nothing. */
+  async planStart(say: string, opts: { file?: string } = {}): Promise<CloudStartPlan> {
+    return this.request<CloudStartPlan>('POST', '/v1/start', { say, ...opts });
+  }
+
   async templates(): Promise<CloudTemplate[]> {
     return (await this.request<{ templates: CloudTemplate[] }>('GET', '/v1/templates')).templates ?? [];
   }
@@ -2142,6 +2159,27 @@ export class CloudSandbox {
    */
   async ports(): Promise<CloudPort[]> {
     return (await this.cloud.request<{ ports?: CloudPort[] }>('GET', this.path('/ports'))).ports ?? [];
+  }
+
+  /** Jobs in plain words that fit what the sandbox holds. Runs nothing, wakes nothing. */
+  async quickJobs(): Promise<CloudQuickJob[]> {
+    return (await this.cloud.request<{ jobs?: CloudQuickJob[] }>('GET', this.path('/quick'))).jobs ?? [];
+  }
+
+  /** What to suggest next, in words `quickPlan()` takes. `after` is the id of the job that just went well. */
+  async quickNext(after?: string): Promise<string | null> {
+    const q = after ? `?after=${encodeURIComponent(after)}` : '';
+    return (await this.cloud.request<{ suggest?: string | null }>('GET', this.path('/quick') + q)).suggest ?? null;
+  }
+
+  /** Plain words to a proposal. For `kind: 'command'`, show `shown` and `says` to a person first. */
+  async quickPlan(say: string): Promise<CloudQuickPlan> {
+    return this.cloud.request<CloudQuickPlan>('POST', this.path('/quick'), { say });
+  }
+
+  /** Do a job from `quickJobs()` or `quickPlan()` and say how it went. */
+  async quickRun(plan: CloudQuickJob | CloudQuickPlan, opts: CloudQuickRunOptions = {}): Promise<CloudQuickResult> {
+    return quickRun(this, (method, suffix, body) => this.cloud.request(method, this.path(suffix), body), plan, opts);
   }
 
   /**

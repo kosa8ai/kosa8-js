@@ -71,6 +71,7 @@ export type {
   CloudBotCreateOptions,
   CloudBotUpdateOptions,
 } from './cloud-bots.js';
+export type { CloudHelper, CloudQuickJob, CloudQuickPlan, CloudQuickResult, CloudQuickRunOptions, CloudReadyJob, CloudRecommendations, CloudStartPlan } from './cloud-quick.js';
 export type { RetryPolicyOptions, RetryCallOptions } from './retry.js';
 export type * from './types.js';
 export {
