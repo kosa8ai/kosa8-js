@@ -54,7 +54,7 @@
     "access": "public"
   },
   "dependencies": {
-    "@kosa8/sdk": "^0.13.0"
+    "@kosa8/sdk": "^0.13.0 || ^0.14.0"
   },
   "peerDependencies": {
     "@tanstack/ai-sandbox": "^1.7.0"
